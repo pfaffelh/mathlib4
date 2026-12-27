@@ -5,9 +5,9 @@ Authors: Peter Pfaffelhuber
 -/
 module
 
+public meta import Lean.Elab.Do
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Monad
-public meta import Lean.Elab.Do
 
 /-!
 # `do`-notation for measures
