@@ -21,8 +21,8 @@ measurable if the set of lists representing its elements is measurable.
 * `List.measurable_iff`, `Multiset.measurable_iff`: a function on lists is measurable if and only
   if it is measurable on all products `Fin n → α`, and a function on multisets is measurable if and
   only if it is measurable as a function of lists.
-* `List.measurable_cons`, `List.measurable_length`, `List.measurable_map`, `List.measurable_countP`:
-  measurability of basic operations.
+* `List.measurable_cons`, `List.measurable_length`, `List.measurable_map`, `List.measurable_countP`,
+  `List.measurable_count`: measurability of basic operations.
 * `Multiset.measurable_countP`, `Multiset.measurable_count`: the number of points in a measurable
   set, and the multiplicity of a measurable point.
 * If points in `α` are measurable, so are points in `List α` and `Multiset α`. If in addition `α`
@@ -81,6 +81,14 @@ lemma measurable_countP {p : α → Bool} (hp : Measurable p) : Measurable (List
         simp [List.ofFn_succ, List.countP_cons, ih, add_comm, Bool.toNat, Bool.cond_eq_ite]
     rw [this]
     fun_prop
+
+@[fun_prop]
+lemma measurable_count [DecidableEq α] [MeasurableSingletonClass α] (a : α) :
+    Measurable (List.count a) :=
+  measurable_countP (measurable_to_bool (by
+    convert measurableSet_singleton a using 1
+    ext b
+    simp))
 
 lemma measurableEmbedding_ofFn (n : ℕ) : MeasurableEmbedding (List.ofFn (n := n) (α := α)) where
   injective := List.ofFn_injective

@@ -154,7 +154,8 @@ theorem hypergeometric_apply_singleton (a b k m : ℕ) :
   have h := Multiset.card_filter_powersetCard_count_eq
     (.replicate a true + .replicate b false : Multiset Bool) (fun c ↦ bif c then k else m)
   simp only [Fintype.sum_bool, Fintype.prod_bool, Bool.cond_true, Bool.cond_false,
-    Multiset.count_add, Multiset.count_replicate, ite_true, reduceCtorEq, ite_false, add_zero, zero_add] at h
+    Multiset.count_add, Multiset.count_replicate, ite_true, reduceCtorEq, ite_false, add_zero,
+    zero_add] at h
   rw [hypergeometric_eq_ofMultiset, ofMultiset_apply_singleton, ← h]
   simp only [Multiset.count_map, Multiset.card_map, Multiset.card_powersetCard, Multiset.card_add,
     Multiset.card_replicate]

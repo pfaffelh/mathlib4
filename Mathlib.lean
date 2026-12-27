@@ -6650,10 +6650,13 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Distributions.Geometric
 public import Mathlib.Probability.Distributions.Hypergeometric
+public import Mathlib.Probability.Distributions.Multinomial
+public import Mathlib.Probability.Distributions.NegativeBinomial
 public import Mathlib.Probability.Distributions.OfMultiset
 public import Mathlib.Probability.Distributions.Pareto
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.Probability.Distributions.Poisson.PoissonLimitThm
+public import Mathlib.Probability.Distributions.Poisson.Thinning
 public import Mathlib.Probability.Distributions.SetBernoulli
 public import Mathlib.Probability.Distributions.TwoValued
 public import Mathlib.Probability.Distributions.Uniform
