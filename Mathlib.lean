@@ -5868,6 +5868,7 @@ public import Mathlib.MeasureTheory.Measure.DiracProba
 public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Basic
 public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Countable
 public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
+public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Do
 public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Monad
 public import Mathlib.MeasureTheory.Measure.Doubling
 public import Mathlib.MeasureTheory.Measure.EverywherePos
@@ -6629,6 +6630,7 @@ public import Mathlib.Probability.Density
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.Distributions.Beta
 public import Mathlib.Probability.Distributions.Binomial
+public import Mathlib.Probability.Distributions.Binomial.Thinning
 public import Mathlib.Probability.Distributions.Cauchy
 public import Mathlib.Probability.Distributions.Exponential
 public import Mathlib.Probability.Distributions.Fernique
