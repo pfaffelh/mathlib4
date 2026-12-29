@@ -51,7 +51,7 @@ instance isDiscrete_ofMultiset (s : Multiset α) : (ofMultiset s).IsDiscrete := 
 
 lemma sum_map_dirac_apply_univ (s : Multiset α) : (s.map dirac).sum Set.univ = s.card := by
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons a s ih => simp [ih, add_comm]
 
 lemma isProbabilityMeasure_ofMultiset {s : Multiset α} (hs : s ≠ 0) :
@@ -82,7 +82,7 @@ lemma lintegral_ofMultiset (s : Multiset α) (g : α → ℝ≥0∞) :
   rw [ofMultiset_eq_smul_sum, lintegral_smul_measure, smul_eq_mul]
   congr 1
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons a s ih => simp [lintegral_add_measure, ih]
 
 lemma ofMultiset_bind (s : Multiset α) (f : α → Measure β) :
@@ -91,7 +91,7 @@ lemma ofMultiset_bind (s : Multiset α) (f : α → Measure β) :
   rw [bind_apply ht (IsDiscrete.aemeasurable _ f), lintegral_ofMultiset, smul_apply, smul_eq_mul]
   congr 1
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons a s ih => simp [ih]
 
 /-- The image of a draw from `s` is a draw from the image of `s`. -/
@@ -113,7 +113,7 @@ lemma ofMultiset_bind_ofMultiset (s : Multiset α) (t : α → Multiset β) {n :
       (n : ℝ≥0∞)⁻¹ • ((s.bind t).map dirac).sum := by
     clear hc
     induction s using Multiset.induction_on with
-    | empty => simp
+    | zero => simp
     | cons a s ih =>
       rw [Multiset.map_cons, Multiset.sum_cons, ih fun b hb ↦ ht b (Multiset.mem_cons_of_mem hb),
         Multiset.cons_bind, Multiset.map_add, Multiset.sum_add, smul_add, ofMultiset_eq_smul_sum,

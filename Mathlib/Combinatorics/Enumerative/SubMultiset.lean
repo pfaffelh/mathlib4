@@ -33,7 +33,7 @@ theorem card_filter_powersetCard_count_eq [Fintype ι] (s : Multiset ι) :
     ∀ m : ι → ℕ, ((s.powersetCard (∑ i, m i)).filter fun t ↦ ∀ i, t.count i = m i).card =
       ∏ i, (s.count i).choose (m i) := by
   induction s using Multiset.induction_on with
-  | empty =>
+  | zero =>
     intro m
     by_cases h : ∀ i, m i = 0
     · simp [h, Multiset.filter_singleton]
@@ -99,7 +99,7 @@ theorem bind_map_cons_powersetCard_erase (s : Multiset ι) (n : ℕ) :
     (s.bind fun a ↦ ((s.erase a).powersetCard n).map (a ::ₘ ·)) =
       (n + 1) • s.powersetCard (n + 1) := by
   induction s using Multiset.induction_on generalizing n with
-  | empty => simp [powersetCard_zero_right]
+  | zero => simp [powersetCard_zero_right]
   | cons a s ih =>
     rw [cons_bind, erase_cons_head]
     cases n with
